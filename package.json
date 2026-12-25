@@ -1,0 +1,18 @@
+{
+  "name": "arkana-event-erp",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @arkana/web --filter @arkana/api dev",
+    "dev:web": "pnpm --filter @arkana/web dev",
+    "dev:api": "pnpm --filter @arkana/api dev",
+    "db:generate": "pnpm --filter @arkana/database prisma generate",
+    "db:migrate": "pnpm --filter @arkana/database prisma migrate dev",
+    "db:seed": "pnpm --filter @arkana/database seed",
+    "db:studio": "pnpm --filter @arkana/database prisma studio",
+    "build": "pnpm db:generate && pnpm --filter @arkana/web build",
+    "vercel-build": "pnpm db:generate && pnpm --filter @arkana/web build",
+    "db:deploy": "pnpm --filter @arkana/database prisma migrate deploy",
+    "db:status": "pnpm --filter @arkana/database prisma migrate status"
+  }
+}

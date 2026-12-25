@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: arkana-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: arkana
+      POSTGRES_PASSWORD: arkana_dev_password
+      POSTGRES_DB: arkana_event
+    ports:
+      - "5432:5432"
+    volumes:
+      - arkana_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arkana -d arkana_event"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: arkana-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - arkana_redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  arkana_postgres_data:
+  arkana_redis_data:

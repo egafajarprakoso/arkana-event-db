@@ -1,0 +1,15 @@
+"use client";
+import { useEffect, useState } from "react";
+import { CalendarDays, Users, Wallet, Ticket, ArrowUpRight, Plus, Clock3 } from "lucide-react";
+const cards=[{label:"Total Event",value:"0",note:"Event terdaftar",icon:CalendarDays},{label:"Pelanggan",value:"0",note:"Database pelanggan",icon:Users},{label:"Pendapatan",value:"Rp 0",note:"Periode berjalan",icon:Wallet},{label:"Tiket Terjual",value:"0",note:"Seluruh event",icon:Ticket}];
+export default function DashboardPage(){
+ const [name,setName]=useState("Administrator");
+ useEffect(()=>{const u=sessionStorage.getItem("arkana_user");if(u)setName(JSON.parse(u).name)},[]);
+ return <div className="mx-auto max-w-7xl space-y-7">
+  <div className="flex flex-wrap items-start justify-between gap-4"><div><div className="text-sm text-neutral-500">Selamat datang kembali, {name}</div><h1 className="mt-1 text-2xl font-semibold">Dashboard</h1><p className="mt-1 text-sm text-neutral-500">Ringkasan operasional ARKANA EVENT.</p></div><button className="flex items-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm text-white"><Plus size={16}/> Buat Event</button></div>
+  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(c=>{const Icon=c.icon;return <div key={c.label} className="rounded-xl border bg-white p-5"><div className="flex items-center justify-between"><span className="text-sm text-neutral-500">{c.label}</span><Icon size={19} className="text-neutral-400"/></div><div className="mt-4 text-2xl font-semibold">{c.value}</div><div className="mt-1 text-xs text-neutral-400">{c.note}</div></div>})}</div>
+  <div className="grid gap-5 xl:grid-cols-3"><section className="rounded-xl border bg-white p-5 xl:col-span-2"><div className="flex items-center justify-between"><div><h2 className="font-semibold">Aktivitas Terbaru</h2><p className="mt-1 text-xs text-neutral-400">Aktivitas sistem akan muncul di sini.</p></div><ArrowUpRight size={18} className="text-neutral-400"/></div><div className="mt-8 flex flex-col items-center py-8 text-center"><div className="rounded-full bg-neutral-100 p-4"><Clock3 className="text-neutral-400"/></div><p className="mt-3 text-sm font-medium">Belum ada aktivitas</p><p className="mt-1 text-xs text-neutral-400">Mulai gunakan modul ARKANA untuk melihat aktivitas.</p></div></section>
+  <section className="rounded-xl border bg-white p-5"><h2 className="font-semibold">Akses Cepat</h2><div className="mt-4 space-y-2">{["Manajemen Event","CRM & Pelanggan","Quotation & Sales","Pengaturan Perusahaan"].map((x,i)=><button key={x} className="flex w-full items-center justify-between rounded-lg border p-3 text-left text-sm hover:bg-neutral-50">{x}<ArrowUpRight size={15} className="text-neutral-400"/></button>)}</div></section></div>
+  <div className="rounded-xl bg-black p-6 text-white"><div className="text-xs uppercase tracking-[.25em] text-white/50">ARKANA EVENT</div><h2 className="mt-2 text-xl font-light">Beautiful For Your Special Moment</h2><p className="mt-2 text-xs text-white/50">Enterprise Event Resource Planning · Phase 01</p></div>
+ </div>
+}
